@@ -658,7 +658,7 @@ var u = ['fonts', 'googleapis', 'com/css2?family=Great+Vibes&family=Onest:wght@4
       document.getElementById('sumTotal').textContent = total.toLocaleString('ru-RU') + ' ₽';
       document.getElementById('sumTerm').textContent = 'Ориентировочный срок: ' + (isUrgent ? '48 часов' : item.term);
 
-      const msg = `Здравствуйте, Софья! Хочу заказать: ${item.name}.\nВыбранные опции:\n- ${chosen.join('\n- ')}\nИтоговый расчёт: ${total.toLocaleString('ru-RU')} ₽`;
+      const msg = `Здравствуйте, Софья! Хочу заказать: ${item.name}.\nВыбранные опции:\n- ${chosen.join('\n- ')}\nИтоговый расчёт: ${total.toLocaleString('ru-RU')} ₽\n\nМои пожелания:`;
      document.getElementById('tgSendBtn').href = 'https://t.me/turbo_pushka_r?text=' + encodeURIComponent(msg);
     }
 
