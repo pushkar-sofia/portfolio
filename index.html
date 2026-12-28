@@ -659,7 +659,7 @@ var u = ['fonts', 'googleapis', 'com/css2?family=Great+Vibes&family=Onest:wght@4
       document.getElementById('sumTerm').textContent = 'Ориентировочный срок: ' + (isUrgent ? '48 часов' : item.term);
 
       const msg = `Здравствуйте, Софья! Хочу заказать: ${item.name}.\nВыбранные опции:\n- ${chosen.join('\n- ')}\nИтоговый расчёт: ${total.toLocaleString('ru-RU')} ₽`;
-      document.getElementById('tgSendBtn').href = 'https://t.me' + encodeURIComponent(msg);
+     document.getElementById('tgSendBtn').href = 'https://t.me/turbo_pushka_r?text=' + encodeURIComponent(msg);
     }
 
     document.querySelectorAll('#calcTypes .cpill').forEach(btn => {
@@ -686,22 +686,24 @@ var u = ['fonts', 'googleapis', 'com/css2?family=Great+Vibes&family=Onest:wght@4
     });
 
     renderCalcOpts();
-        (function() {
+          (function() {
       const helloText = encodeURIComponent('Здравствуйте, Софья! Хочу обсудить дизайн и создание сайта.');
-      const tgUser = ['turbo', 'pushka', 'r'].join('_');
-      const waParts = ['7921', '579', '06', '01'];
-            const sl = String.fromCharCode(47);
-      const msg = `Здравствуйте, Софья! Хочу заказать: ${item.name}.\n\nСмета по конструктору:\n— ${chosen.join('\n— ')}\n\nИтоговый расчёт: ${total.toLocaleString('ru-RU')} ₽ (срок: ${isUrgent ? '48 часов' : item.term})\n\nМои пожелания: `;
-      document.getElementById('tgSendBtn').href = 'https:' + sl + sl + 't.me' + sl + ['turbo', 'pushka', 'r'].join('_') + '?text=' + encodeURIComponent(msg);
-
-      
       const tgBtn = document.getElementById('footerTg');
       const waBtn = document.getElementById('footerWa');
       
-      if (tgBtn) tgBtn.href = 'https:' + sl + sl + 't.me' + sl + tgUser + '?text=' + helloText;
-      if (waBtn) waBtn.href = 'https:' + sl + sl + 'wa.me' + sl + waParts.join('') + '?text=' + helloText;
+      if (tgBtn) {
+        tgBtn.onclick = (e) => {
+          e.preventDefault();
+          window.open('https://t.me/turbo_pushka_r?text=' + helloText, '_blank');
+        };
+      }
+      if (waBtn) {
+        waBtn.onclick = (e) => {
+          e.preventDefault();
+          window.open('https://wa.me/79215790601?text=' + helloText, '_blank');
+        };
+      }
     })();
-
 
   </script>
 </body>
